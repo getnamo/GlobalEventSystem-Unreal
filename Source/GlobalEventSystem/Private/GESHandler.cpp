@@ -219,7 +219,7 @@ FString FGESHandler::AddLambdaListener(FGESEventContext Context, TFunction<void(
 	Listener.ReceiverWCO = Context.WorldContext;
 
 	//name is derived from WCO + lambda pointer address
-	FString FunctionPtr = FString::Printf(TEXT("%d"), (void*)&ReceivingLambda);
+	FString FunctionPtr = FString::Printf(TEXT("%p"), (void*)&ReceivingLambda);
 	Listener.FunctionName = Listener.ReceiverWCO->GetName() + TEXT(".lambda.") + FunctionPtr;
 
 	AddListener(Context.Domain, Context.Event, Listener);
@@ -379,7 +379,7 @@ void FGESHandler::RemoveLambdaListener(FGESEventContext BindInfo, TFunction<void
 		return;
 	}
 
-	FString FunctionPtr = FString::Printf(TEXT("%d"), (void*)&ReceivingLambda);
+	FString FunctionPtr = FString::Printf(TEXT("%p"), (void*)&ReceivingLambda);
 	Listener.FunctionName = Listener.ReceiverWCO->GetName() + TEXT(".lambda.") + FunctionPtr;
 
 	RemoveListener(BindInfo.Domain, BindInfo.Event, Listener);
